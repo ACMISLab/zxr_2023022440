@@ -1,0 +1,27 @@
+2026-05-15 15:51:21 - INFO - Logger initialized
+2026-05-15 15:51:21 - INFO - ============================================================
+2026-05-15 15:51:21 - INFO - Multi-model comparison evaluation started
+2026-05-15 15:51:21 - INFO - ============================================================
+2026-05-15 15:51:21 - INFO - Loaded 642 source texts
+2026-05-15 15:51:21 - INFO - Found 6 model result files
+2026-05-15 15:51:21 - INFO - Common source_ids across all models: 10 -> ['551', '350', '329', '584', '357', '409', '591', '355', '283', '287']
+2026-05-15 15:51:21 - INFO - Processing model: deepseek-v3-1
+2026-05-15 15:51:21 - INFO - [deepseek-v3-1] Sampled 100 triples from 289
+2026-05-15 15:52:18 - INFO - [deepseek-v3-1] Evaluation done. Success: 100/100
+2026-05-15 15:52:18 - INFO - Processing model: gemini-2-5-flash
+2026-05-15 15:52:18 - INFO - [gemini-2-5-flash] Sampled 100 triples from 684
+2026-05-15 15:53:15 - INFO - [gemini-2-5-flash] Evaluation done. Success: 100/100
+2026-05-15 15:53:15 - INFO - Processing model: gpt-5-mini
+2026-05-15 15:53:15 - INFO - [gpt-5-mini] Sampled 100 triples from 494
+2026-05-15 15:56:07 - INFO - [gpt-5-mini] Evaluation done. Success: 100/100
+2026-05-15 15:56:07 - INFO - Processing model: qwen3-14b
+2026-05-15 15:56:07 - INFO - [qwen3-14b] Sampled 100 triples from 433
+2026-05-15 15:57:12 - INFO - [qwen3-14b] Evaluation done. Success: 100/100
+2026-05-15 15:57:12 - INFO - Processing model: qwen3-32b
+2026-05-15 15:57:12 - INFO - [qwen3-32b] Sampled 100 triples from 347
+2026-05-15 15:58:00 - INFO - [qwen3-32b] Evaluation done. Success: 100/100
+2026-05-15 15:58:00 - INFO - Processing model: qwen3-max
+2026-05-15 15:58:00 - INFO - [qwen3-max] Sampled 100 triples from 310
+2026-05-15 15:58:50 - INFO - [qwen3-max] Evaluation done. Success: 100/100
+2026-05-15 15:58:50 - INFO - Detailed results saved: c:\Users\14029\Desktop\rep_2\astroWeaver_extractor\multi_model_compare\eval_results\multi_model_eval.json
+2026-05-15 15:58:50 - INFO - Summary saved: c:\Users\14029\Desktop\rep_2\astroWeaver_extractor\multi_model_compare\eval_results\multi_model_summary.json

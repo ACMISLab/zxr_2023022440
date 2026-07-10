@@ -1,0 +1,31 @@
+2026-05-15 15:16:10 - INFO - Logger initialized
+2026-05-15 15:16:10 - INFO - ============================================================
+2026-05-15 15:16:10 - INFO - Evaluating: astroWeaver
+2026-05-15 15:16:10 - INFO - Loaded 1500 facts, 501 source IDs
+2026-05-15 15:22:19 - INFO - Done. Facts: 1500, Correct: 1117, Recall: 74.47%
+2026-05-15 15:22:19 - INFO - Report saved: eval_results\mine1_astroWeaver_result.json
+2026-05-15 15:22:19 - INFO - 
+2026-05-15 15:22:19 - INFO - ============================================================
+2026-05-15 15:22:19 - INFO - Evaluating: KGGEN
+2026-05-15 15:22:19 - INFO - Loaded 1500 facts, 501 source IDs
+2026-05-15 15:30:12 - INFO - Done. Facts: 1500, Correct: 1074, Recall: 71.60%
+2026-05-15 15:30:12 - INFO - Report saved: eval_results\mine1_KGGEN_result.json
+2026-05-15 15:30:12 - INFO - 
+2026-05-15 15:30:12 - INFO - ============================================================
+2026-05-15 15:30:12 - INFO - Evaluating: OneKE-standard
+2026-05-15 15:30:12 - INFO - Loaded 1500 facts, 501 source IDs
+2026-05-15 15:36:10 - INFO - Done. Facts: 1500, Correct: 818, Recall: 54.53%
+2026-05-15 15:36:10 - INFO - Report saved: eval_results\mine1_OneKE_standard_result.json
+2026-05-15 15:36:10 - INFO - 
+2026-05-15 15:36:10 - INFO - ============================================================
+2026-05-15 15:36:10 - INFO - Evaluating: OneKE-quick
+2026-05-15 15:36:10 - INFO - Loaded 1500 facts, 501 source IDs
+2026-05-15 15:42:05 - INFO - Done. Facts: 1500, Correct: 569, Recall: 37.93%
+2026-05-15 15:42:06 - INFO - Report saved: eval_results\mine1_OneKE_quick_result.json
+2026-05-15 15:42:06 - INFO - 
+2026-05-15 15:42:06 - INFO - ============================================================
+2026-05-15 15:42:06 - INFO - Evaluating: OpenIE
+2026-05-15 15:42:06 - INFO - Loaded 1500 facts, 501 source IDs
+2026-05-15 16:01:50 - INFO - Done. Facts: 1500, Correct: 610, Recall: 40.67%
+2026-05-15 16:01:50 - INFO - Report saved: eval_results\mine1_OpenIE_result.json
+2026-05-15 16:01:50 - INFO - 

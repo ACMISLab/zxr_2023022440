@@ -1,0 +1,17 @@
+2025-12-22 14:36:10,598 - query_service - INFO - Initializing EmbeddingClient for API endpoint: http://210.40.16.205:32704/embeddings
+2025-12-22 14:36:10,615 - chromadb.telemetry.product.posthog - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-12-22 14:36:10,686 - query_service - INFO - EntityQueryService initialized. Using collection: 'entities' at 'data/vectordb'
+2025-12-22 14:36:12,725 - query_service - WARNING - Embedding API request failed (attempt 1/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:36:15,774 - query_service - WARNING - Embedding API request failed (attempt 2/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:36:19,839 - query_service - WARNING - Embedding API request failed (attempt 3/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:36:19,839 - query_service - ERROR - Max retries reached for embedding API request.
+2025-12-22 14:36:19,840 - query_service - ERROR - Error querying similar entities: Failed to get embeddings from the remote API.
+2025-12-22 14:36:42,063 - query_service - INFO - Initializing EmbeddingClient for API endpoint: http://210.40.16.205:32704/embeddings
+2025-12-22 14:36:42,082 - chromadb.telemetry.product.posthog - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-12-22 14:36:42,151 - query_service - INFO - EntityQueryService initialized. Using collection: 'entities' at 'data/vectordb'
+2025-12-22 14:36:50,995 - query_service - INFO - Initializing EmbeddingClient for API endpoint: http://210.40.16.205:32765/embeddings
+2025-12-22 14:36:51,012 - chromadb.telemetry.product.posthog - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-12-22 14:36:51,084 - query_service - INFO - EntityQueryService initialized. Using collection: 'entities' at 'data/vectordb'
+2025-12-22 14:37:53,039 - query_service - INFO - Initializing EmbeddingClient for API endpoint: http://210.40.16.205:32765/embeddings
+2025-12-22 14:37:53,056 - chromadb.telemetry.product.posthog - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-12-22 14:37:53,124 - query_service - INFO - EntityQueryService initialized. Using collection: 'entities' at 'data/vectordb'

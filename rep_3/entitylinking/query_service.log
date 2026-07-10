@@ -1,0 +1,8 @@
+2025-12-22 14:46:36,774 - query_service - INFO - Initializing EmbeddingClient for API endpoint: http://210.40.16.205:32765/embeddings
+2025-12-22 14:46:36,806 - chromadb.telemetry.product.posthog - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-12-22 14:46:38,285 - chromadb.db.impl.sqlite - WARNING - ⚠️ It looks like you upgraded from a version below 0.5.6 and could benefit from vacuuming your database. Run chromadb utils vacuum --help for more information.
+2025-12-22 14:46:38,302 - query_service - INFO - EntityQueryService initialized. Using collection: 'entities' at 'C:\Users\Administrator\Desktop\astroWeaver\data\vectordb'
+2025-12-22 15:39:45,473 - query_service - INFO - Initializing EmbeddingClient for API endpoint: http://210.40.16.205:32765/embeddings
+2025-12-22 15:39:45,491 - chromadb.telemetry.product.posthog - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-12-22 15:39:45,581 - chromadb.db.impl.sqlite - WARNING - ⚠️ It looks like you upgraded from a version below 0.5.6 and could benefit from vacuuming your database. Run chromadb utils vacuum --help for more information.
+2025-12-22 15:39:45,591 - query_service - INFO - EntityQueryService initialized. Using collection: 'entities' at 'C:\Users\Administrator\Desktop\astroWeaver\data\vectordb'

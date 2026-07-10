@@ -1,0 +1,48 @@
+2025-12-22 14:32:57 - root - [INFO] - Logging configured. Level: INFO. Log file: logs\query_service.log
+2025-12-22 14:32:57 - weaver.models.embedding_models - [INFO] - Initializing EmbeddingClient for API endpoint: http://210.40.16.205:32704/embeddings
+2025-12-22 14:32:57 - chromadb.telemetry.product.posthog - [INFO] - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-12-22 14:32:58 - weaver.storage.vector_db - [INFO] - ChromaDB client initialized at path: data/vectordb.
+2025-12-22 14:32:58 - __main__ - [INFO] - EntityQueryService initialized successfully.
+2025-12-22 14:33:00 - weaver.models.embedding_models - [WARNING] - Embedding service might be down. Health check returned status: 502
+2025-12-22 14:33:02 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 1/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:05 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 2/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:09 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 3/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:09 - weaver.models.embedding_models - [ERROR] - Max retries reached for embedding API request.
+2025-12-22 14:33:09 - weaver.storage.vector_db - [WARNING] - EmbeddingClient returned None for batch (attempt 1/3), retrying...
+2025-12-22 14:33:12 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 1/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:15 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 2/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:19 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 3/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:19 - weaver.models.embedding_models - [ERROR] - Max retries reached for embedding API request.
+2025-12-22 14:33:19 - weaver.storage.vector_db - [WARNING] - EmbeddingClient returned None for batch (attempt 2/3), retrying...
+2025-12-22 14:33:23 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 1/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:26 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 2/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:30 - weaver.models.embedding_models - [WARNING] - Embedding API request failed (attempt 3/3): 502 Server Error: Bad Gateway for url: http://210.40.16.205:32704/embeddings
+2025-12-22 14:33:30 - weaver.models.embedding_models - [ERROR] - Max retries reached for embedding API request.
+2025-12-22 14:33:30 - weaver.storage.vector_db - [ERROR] - EmbeddingClient failed to return embeddings for 1 documents after 3 attempts. This will cause the current ChromaDB operation to fail.
+2025-12-22 14:33:30 - weaver.storage.vector_db - [ERROR] - Embedding request failed after 3 attempts: Failed to get embeddings from the remote API via EmbeddingClient after multiple retries.
+2025-12-22 14:33:30 - weaver.storage.vector_db - [ERROR] - Error querying collection 'entities': Failed to get embeddings after 3 attempts: Failed to get embeddings from the remote API via EmbeddingClient after multiple retries.
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\astroWeaver\weaver\storage\vector_db.py", line 80, in _process_batch
+    raise ValueError("Failed to get embeddings from the remote API via EmbeddingClient after multiple retries.")
+ValueError: Failed to get embeddings from the remote API via EmbeddingClient after multiple retries.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\astroWeaver\weaver\storage\vector_db.py", line 250, in search
+    results = collection.query(
+  File "C:\Python310\lib\site-packages\chromadb\api\models\Collection.py", line 327, in query
+    valid_query_embeddings = self._embed(input=valid_query_texts)
+  File "C:\Python310\lib\site-packages\chromadb\api\models\Collection.py", line 633, in _embed
+    return self._embedding_function(input=input)
+  File "C:\Users\Administrator\Desktop\astroWeaver\weaver\storage\vector_db.py", line 56, in __call__
+    return self._process_batch(input)
+  File "C:\Users\Administrator\Desktop\astroWeaver\weaver\storage\vector_db.py", line 96, in _process_batch
+    raise ValueError(f"Failed to get embeddings after {max_retries} attempts: {e}") from e
+ValueError: Failed to get embeddings after 3 attempts: Failed to get embeddings from the remote API via EmbeddingClient after multiple retries.
+2025-12-22 14:33:33 - root - [INFO] - Logging configured. Level: INFO. Log file: logs\query_service.log
+2025-12-22 14:33:33 - weaver.models.embedding_models - [INFO] - Initializing EmbeddingClient for API endpoint: http://210.40.16.205:32765/embeddings
+2025-12-22 14:33:33 - chromadb.telemetry.product.posthog - [INFO] - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-12-22 14:33:33 - weaver.storage.vector_db - [INFO] - ChromaDB client initialized at path: data/vectordb.
+2025-12-22 14:33:33 - __main__ - [INFO] - EntityQueryService initialized successfully.
+2025-12-22 14:33:34 - weaver.models.embedding_models - [INFO] - Embedding service seems to be running.

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="4651773c-7c20-4bf6-b30e-11b1792c2cb6" name="更改" comment="Merge remote-tracking branch 'origin/master'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;data/input/test_data/Betelgeuse.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_report.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_result.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/documents.jsonl&#10;#&#9;data/vectordb/chroma.sqlite3&#10;#&#9;integrated_pipeline.py&#10;#&#9;logs/astroWeaver.log&#10;#&#9;weaver/agents/constructor.py&#10;#&#9;weaver/agents/extractor.py">
+      <change afterPath="$PROJECT_DIR$/eval/eval_static.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configs/config.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/configs/config.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/input/test_data/solar_system.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/canonicalization_mappings_optimized_20250904_162724.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/canonicalized_triples_optimized_20250904_162724.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/01_data_acquisition/data_acquisition_report.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/01_data_acquisition/data_acquisition_result.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/01_data_acquisition/documents.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/02_information_extraction/extracted_attributes.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/02_information_extraction/extracted_relations.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/02_information_extraction/extracted_triples.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/02_information_extraction/high_confidence_triples.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/02_information_extraction/information_extraction_report.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/02_information_extraction/information_extraction_result.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/02_information_extraction/low_confidence_triples.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/02_information_extraction/source_texts.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/03_knowledge_auditing/audited_high_confidence_triples.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/03_knowledge_auditing/audited_low_confidence_triples.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/03_knowledge_auditing/knowledge_auditing_report.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/03_knowledge_auditing/knowledge_auditing_result.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/03_knowledge_auditing/source_texts.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/04_canonicalization/canonicalization_report.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/04_canonicalization/canonicalization_result.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/04_canonicalization/canonicalized_triples.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/04_canonicalization/entity_mappings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/04_canonicalization/relation_mappings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/05_graph_construction/graph_construction_report.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/05_graph_construction/graph_construction_result.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/05_graph_construction/inserted_triples.jsonl" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/pipeline_report.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/output/intermediate_results/pipeline_summary.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/11893830-265c-4e7e-925c-ccb2af286c79/data_level0.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/11893830-265c-4e7e-925c-ccb2af286c79/header.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/11893830-265c-4e7e-925c-ccb2af286c79/length.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/11893830-265c-4e7e-925c-ccb2af286c79/link_lists.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/91e14923-c6d1-4546-90be-ba4826c50ae6/data_level0.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/91e14923-c6d1-4546-90be-ba4826c50ae6/header.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/91e14923-c6d1-4546-90be-ba4826c50ae6/length.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/91e14923-c6d1-4546-90be-ba4826c50ae6/link_lists.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/vectordb/chroma.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/data/vectordb/chroma.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data_sources/wikipedia_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/data_sources/wikipedia_client.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/graph_construction_20250904_162312.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/integrated_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/integrated_pipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/astroWeaver.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/astroWeaver.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/astroWeaver.log.1" beforeDir="false" afterPath="$PROJECT_DIR$/logs/astroWeaver.log.1" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/astroWeaver.log.2" beforeDir="false" afterPath="$PROJECT_DIR$/logs/astroWeaver.log.2" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/astroWeaver.log.3" beforeDir="false" afterPath="$PROJECT_DIR$/logs/astroWeaver.log.3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/astroWeaver.log.4" beforeDir="false" afterPath="$PROJECT_DIR$/logs/astroWeaver.log.4" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/astroWeaver.log.5" beforeDir="false" afterPath="$PROJECT_DIR$/logs/astroWeaver.log.5" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/test_entity_fix.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/agents/auditor_enhanced.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/agents/auditor_enhanced.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/agents/constructor.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/agents/constructor.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/agents/data_scout.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/agents/data_scout.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/agents/extractor.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/agents/extractor.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/agents/pipeline_main.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/core/canonicalization.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/core/canonicalization.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/core/extraction.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/core/extraction.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/core/extraction_architecture.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/core/extraction_architecture.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/core/pipeline.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/models/embedding_models.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/models/embedding_models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/models/llm_models.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/models/llm_models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/utils/MinerU.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/utils/MinerU.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/utils/canonicalizer_optimized.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/utils/canonicalizer_optimized.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/utils/get_simbads.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/utils/get_simbads.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/utils/triple_postprocessor.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/utils/triple_postprocessor.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/utils/webSearch.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/utils/webSearch.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/utils/webSearch_enhanced.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/utils/webSearch_enhanced.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/weaver/utils/wikipedia_client_enhanced.py" beforeDir="false" afterPath="$PROJECT_DIR$/weaver/utils/wikipedia_client_enhanced.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Ruiio&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Ruiio/AstroWeaver.git&quot;,
+    &quot;accountId&quot;: &quot;58bf4371-a397-4af5-a33c-44c0b641d673&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="328H3emmWUzRPjJRhV222pzEbrw" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.3_bench_score.executor": "Run",
+    "Python.eval_static.executor": "Run",
+    "Python.getCompare.executor": "Run",
+    "Python.getData.executor": "Run",
+    "Python.getMine1.executor": "Run",
+    "Python.getMineIndex.executor": "Run",
+    "Python.getMineTri.executor": "Run",
+    "Python.getOneKETri.executor": "Run",
+    "Python.getOpenIE.executor": "Run",
+    "Python.getSample.executor": "Run",
+    "Python.getWikidata.executor": "Run",
+    "Python.get_txtData.executor": "Run",
+    "Python.hipppoRAG_index.executor": "Run",
+    "Python.new_source.executor": "Run",
+    "Python.temp.executor": "Run",
+    "Python.temp2.executor": "Run",
+    "Python.test.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "C:/Users/Administrator/Desktop/astroWeaver",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Administrator\Desktop\astroWeaver\eval\openIE" />
+      <recent name="C:\Users\Administrator\Desktop\astroWeaver\eval" />
+      <recent name="C:\Users\Administrator\Desktop\astroWeaver\eval\mine1" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Administrator\Desktop\astroWeaver\eval\oneKE" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-6a3326d57233-c546a90a8094-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-242.24807.21" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="4651773c-7c20-4bf6-b30e-11b1792c2cb6" name="更改" comment="" />
+      <created>1756795082358</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1756795082358</updated>
+    </task>
+    <task id="LOCAL-00001" summary="Merge remote-tracking branch 'origin/master'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;data/input/test_data/Betelgeuse.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_report.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_result.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/documents.jsonl&#10;#&#9;data/vectordb/chroma.sqlite3&#10;#&#9;integrated_pipeline.py&#10;#&#9;logs/astroWeaver.log&#10;#&#9;weaver/agents/constructor.py&#10;#&#9;weaver/agents/extractor.py">
+      <option name="closed" value="true" />
+      <created>1757038086566</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1757038086566</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Merge remote-tracking branch 'origin/master'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;data/input/test_data/Betelgeuse.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_report.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_result.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/documents.jsonl&#10;#&#9;data/vectordb/chroma.sqlite3&#10;#&#9;integrated_pipeline.py&#10;#&#9;logs/astroWeaver.log&#10;#&#9;weaver/agents/constructor.py&#10;#&#9;weaver/agents/extractor.py">
+      <option name="closed" value="true" />
+      <created>1757038204921</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1757038204921</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
+    <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="修复了一些bug，添加了对多实体的属性抽取" />
+    <MESSAGE value="Merge remote-tracking branch 'origin/master'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;data/input/test_data/Betelgeuse.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_report.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_result.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/documents.jsonl&#10;#&#9;data/vectordb/chroma.sqlite3&#10;#&#9;integrated_pipeline.py&#10;#&#9;logs/astroWeaver.log&#10;#&#9;weaver/agents/constructor.py&#10;#&#9;weaver/agents/extractor.py" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge remote-tracking branch 'origin/master'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;data/input/test_data/Betelgeuse.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_report.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/data_acquisition_result.json&#10;#&#9;data/output/intermediate_results/01_data_acquisition/documents.jsonl&#10;#&#9;data/vectordb/chroma.sqlite3&#10;#&#9;integrated_pipeline.py&#10;#&#9;logs/astroWeaver.log&#10;#&#9;weaver/agents/constructor.py&#10;#&#9;weaver/agents/extractor.py" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/temp.py</url>
+          <line>70</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

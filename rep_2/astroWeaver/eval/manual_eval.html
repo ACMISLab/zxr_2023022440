@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人工评估标注界面</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#f7f7f9;color:#111}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.col{flex:1 1 320px}
+label{font-weight:600;margin-right:8px}
+input[type="text"],select,textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px}
+textarea{min-height:96px}
+.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #111;background:#111;color:#fff;cursor:pointer}
+.btn.secondary{background:#fff;color:#111}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.scorebox{background:#fafafa;border:1px solid #e5e7eb;border-radius:10px;padding:10px}
+.scorebox h4{margin:0 0 8px 0;font-size:14px}
+.pill{display:inline-block;padding:4px 8px;border:1px solid #d1d5db;border-radius:999px;margin-right:6px;cursor:pointer}
+.active{background:#111;color:#fff;border-color:#111}
+.meta{font-size:12px;color:#555}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+.section-title{font-size:16px;font-weight:700;margin:0 0 8px 0}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.triple{display:grid;grid-template-columns:120px 1fr;gap:6px}
+.badge{display:inline-block;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;padding:2px 8px;border-radius:999px;font-size:12px}
+.footer{display:flex;gap:10px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="row">
+      <div class="col">
+        <div class="section-title">选择模型</div>
+        <div class="mono">ds3.1_output, GPT5-MINI_output, llama-4-scout_output</div>
+      </div>
+      <div class="col" style="align-self:end">
+        <button id="loadBtn" class="btn">加载三模型并混合90条</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="col">
+        <label>GLM API Key</label>
+        <input id="apiKey" type="text" placeholder="用于调用 GLM-4-Flash-250414">
+      </div>
+      <div class="col">
+        <label>Qwen API Key</label>
+        <input id="qwenKey" type="text" placeholder="用于调用 qwen-max 给出评分建议">
+      </div>
+    </div>
+  </div>
+
+  <div id="workArea" class="card" style="display:none">
+    <div class="flex-between">
+      <div>
+        <span class="badge" id="progressBadge"></span>
+      </div>
+      <div class="meta" id="metaInfo"></div>
+    </div>
+    <div style="margin-top:12px"></div>
+
+    <div>
+      <div class="section-title">原始文本</div>
+      <div id="sourceText" class="mono" style="white-space:pre-wrap"></div>
+      <div style="margin-top:8px"></div>
+      <div class="footer">
+        <button id="translateBtn" class="btn">翻译原文为中文</button>
+      </div>
+      <div style="margin-top:8px"></div>
+      <div class="section-title">译文</div>
+      <div id="translatedText" class="mono" style="white-space:pre-wrap;background:#fafafa;border:1px solid #e5e7eb;border-radius:10px;padding:10px"></div>
+    </div>
+
+    <div style="margin-top:12px"></div>
+    <div>
+      <div class="section-title">Qwen评分</div>
+      <div class="grid">
+        <div class="scorebox"><h4>准确性</h4><div id="q_acc" class="badge">-</div></div>
+        <div class="scorebox"><h4>上下文独立性</h4><div id="q_ind" class="badge">-</div></div>
+        <div class="scorebox"><h4>粒度</h4><div id="q_gra" class="badge">-</div></div>
+        <div class="scorebox"><h4>领域相关性</h4><div id="q_rel" class="badge">-</div></div>
+      </div>
+      <div style="margin-top:8px"></div>
+      <div id="q_total" class="badge">总分: -</div>
+      <div style="margin-top:8px"></div>
+      <pre id="q_reason" class="mono" style="background:#fafafa;border:1px solid #e5e7eb;border-radius:10px;padding:10px;overflow:auto"></pre>
+    </div>
+
+    <div style="margin-top:12px"></div>
+    <div>
+      <div class="section-title">三元组视图</div>
+      <div id="tripleView" class="triple"></div>
+    </div>
+
+    <div style="margin-top:12px"></div>
+    <div>
+      <div class="section-title">原始项 JSON</div>
+      <pre id="rawItem" class="mono" style="background:#fafafa;border:1px solid #e5e7eb;border-radius:10px;padding:10px;overflow:auto"></pre>
+    </div>
+
+    <div style="margin-top:12px"></div>
+    <div>
+      <div class="section-title">打分</div>
+      <div class="grid">
+        <div class="scorebox">
+          <h4>准确性</h4>
+          <div class="pill" data-dim="accuracy" data-val="0">0</div>
+          <div class="pill" data-dim="accuracy" data-val="1">1</div>
+          <div class="pill" data-dim="accuracy" data-val="2">2</div>
+        </div>
+        <div class="scorebox">
+          <h4>上下文独立性</h4>
+          <div class="pill" data-dim="independence" data-val="0">0</div>
+          <div class="pill" data-dim="independence" data-val="1">1</div>
+          <div class="pill" data-dim="independence" data-val="2">2</div>
+        </div>
+        <div class="scorebox">
+          <h4>粒度</h4>
+          <div class="pill" data-dim="granularity" data-val="0">0</div>
+          <div class="pill" data-dim="granularity" data-val="1">1</div>
+          <div class="pill" data-dim="granularity" data-val="2">2</div>
+        </div>
+        <div class="scorebox">
+          <h4>领域相关性</h4>
+          <div class="pill" data-dim="relevancy" data-val="0">0</div>
+          <div class="pill" data-dim="relevancy" data-val="1">1</div>
+          <div class="pill" data-dim="relevancy" data-val="2">2</div>
+        </div>
+      </div>
+      <div style="margin-top:8px"></div>
+      <label>评分理由</label>
+      <textarea id="reasoning" placeholder="简要分析三元组在四个维度上的表现"></textarea>
+      <div style="margin-top:8px"></div>
+      <div id="totalBox" class="badge">总分: <span id="totalScore">0</span></div>
+    </div>
+
+    <div style="margin-top:12px"></div>
+    <div class="footer">
+      <button id="prevBtn" class="btn secondary">上一条</button>
+      <button id="saveBtn" class="btn">保存当前评分</button>
+      <button id="nextBtn" class="btn secondary">下一条</button>
+      <button id="exportBtn" class="btn" style="margin-left:auto">导出JSONL</button>
+    </div>
+  </div>
+
+  <div id="notice" class="card" style="display:none"></div>
+</div>
+
+<script>
+let items=[]
+let sourceMaps={}
+let cur=0
+let scoresPerIndex={}
+let apiKey=""
+const LLM_BASE="https://open.bigmodel.cn/api/paas/v4"
+const LLM_PATH="/chat/completions"
+const LLM_MODEL="GLM-4-Flash-250414"
+const QWEN_BASE="https://dashscope.aliyuncs.com/compatible-mode/v1"
+const QWEN_PATH="/chat/completions"
+const QWEN_MODEL="qwen-max"
+const DATASETS=[
+  {label:'ds3.1_output', path:'../data/output/ds3.1_output'},
+  {label:'GPT5-MINI_output', path:'../data/output/GPT5-MINI_output'},
+  {label:'llama-4-scout_output', path:'../data/output/llama-4-scout_output'},
+]
+
+async function fetchText(path){try{const r=await fetch(path);if(!r.ok)return null;return await r.text()}catch(e){return null}}
+function parseJSONL(txt){const lines=(txt||"").split(/\r?\n/).filter(l=>l.trim().length>0);const out=[];for(const l of lines){try{out.push(JSON.parse(l))}catch(e){try{out.push(JSON.parse(l.replace("\u0000","")))}catch(_){} }}return out}
+function getSourceId(it){return it.source_id||it.sourceId||(it.meta?it.meta.source_id||it.meta.sourceId:undefined)}
+function getSourceTextFor(it,label){const sid=getSourceId(it);if(sid===undefined||sid===null)return"";const key=String(sid);const m=sourceMaps[label]||{};return m[key]||""}
+function formatTriple(it,type){if(type==="attributes"){return{subject:String(it.entity||""),predicate:String(it.attribute||"has_attribute"),object:String(it.value||"")}}if(type==="relations"){return{subject:String(it.subject||""),predicate:String(it.predicate||""),object:String(it.object||"")}}if(type==="events"){const args=Array.isArray(it.arguments)?it.arguments:[];const argTexts=[];for(const a of args){const role=String((a||{}).role||"");const val=String((a||{}).value||"");if(role||val)argTexts.push(role+":"+val)}return{subject:String(it.anchor_entity||""),predicate:String(it.event_type||""),object:argTexts.join("; ")}}return{subject:"",predicate:"",object:""}}
+function buildQwenMessages(source_text,item,item_type){const role_prompt="你是一位资深的天文学家和知识图谱质量评估专家。你的任务是评估从天文学文献中抽取的知识三元组的质量。";const dims="# Evaluation Dimensions & Criteria\n\n1. 准确性 (Accuracy)\n- 2分: 完全正确，无幻觉。\n- 1分: 部分正确，有轻微瑕疵。\n- 0分: 严重错误或捏造事实。\n\n2. 上下文独立性 (Contextual Independence)\n- 2分: 语义自洽，指代明确，条件完整。\n- 1分: 丢失关键限定条件或存在轻微指代不明。\n- 0分: 未消解代词或语义残缺无法理解。\n\n3. 粒度 (Granularity)\n- 2分: 粒度恰当，符合专业图谱标准。\n- 1分: 粒度过粗，丢失细节。\n- 0分: 粒度过细或错误拆分专有名词。\n\n4. 领域相关性 (Relevancy)\n- 2分: 高价值的天文核心知识。\n- 1分: 正确但通用、信息密度低。\n- 0分: 噪音/与领域无关。";const triple=formatTriple(item,item_type);const user_prompt="# Task\n我将提供【原始文本】和【三元组】。请按上述四个维度为该三元组评分（0-2分），并给出简短中文理由。\n\n"+`【原始文本】: ${source_text}\n`+`【待评估三元组】: ${JSON.stringify(triple)}\n\n`+"# Output Format\n严格返回一个JSON对象，不要使用代码块或额外解释：\n{\n  \"reasoning\": \"简要分析三元组在四个维度上的表现...\",\n  \"scores\": {\n    \"accuracy\": <int>,\n    \"independence\": <int>,\n    \"granularity\": <int>,\n    \"relevancy\": <int>\n  },\n  \"total_score\": <int>\n}\n所有分数必须是0-2的整数；不要输出除该JSON以外的任何文本。";const system=role_prompt+"\n\n"+dims;return[{role:"system",content:system},{role:"user",content:user_prompt}]}
+function parseEvalJSON(text){try{const o=JSON.parse(text);if(typeof o==='object')return o}catch(e){}const m=text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);if(m){try{const o=JSON.parse(m[1]);if(typeof o==='object')return o}catch(e){}}
+const s=text.indexOf('{');const e=text.lastIndexOf('}');if(s!==-1&&e!==-1&&e>s){try{const o=JSON.parse(text.slice(s,e+1));if(typeof o==='object')return o}catch(err){}}return null}
+function showQwenEval(obj){const acc=document.getElementById('q_acc');const ind=document.getElementById('q_ind');const gra=document.getElementById('q_gra');const rel=document.getElementById('q_rel');const total=document.getElementById('q_total');const reason=document.getElementById('q_reason');if(!obj){acc.textContent='-';ind.textContent='-';gra.textContent='-';rel.textContent='-';total.textContent='总分: -';reason.textContent='';return}acc.textContent=String((obj.scores||{}).accuracy??'-');ind.textContent=String((obj.scores||{}).independence??'-');gra.textContent=String((obj.scores||{}).granularity??'-');rel.textContent=String((obj.scores||{}).relevancy??'-');total.textContent='总分: '+String(obj.total_score??'-');reason.textContent=String(obj.reasoning||'')}
+function updateProgress(){const badge=document.getElementById("progressBadge");badge.textContent=`${cur+1}/${items.length}`;document.getElementById("prevBtn").disabled=cur<=0;document.getElementById("nextBtn").disabled=cur>=items.length-1}
+function renderCurrent(){updateProgress();const it=items[cur];const raw=it.__item||it;const stext=getSourceTextFor(raw,it.__dataset);document.getElementById("sourceText").textContent=stext||"(无源文本)";document.getElementById("translatedText").textContent="";const tri=formatTriple(raw,it.__item_type);const tv=document.getElementById("tripleView");tv.innerHTML="";const labels=[["subject","主语"],["predicate","谓语"],["object","宾语"]];for(const [k,cn] of labels){const l=document.createElement("div");l.textContent=cn;l.style.fontWeight="600";const v=document.createElement("div");v.textContent=String(tri[k]||"");tv.appendChild(l);tv.appendChild(v)}document.getElementById("rawItem").textContent=JSON.stringify(raw,null,2);const meta=document.getElementById("metaInfo");const sid=getSourceId(raw);meta.textContent=`类型: ${it.__item_type}`;restoreScores()}
+function restoreScores(){const curScores=scoresPerIndex[cur];const pills=[...document.querySelectorAll('.pill')];for(const p of pills){p.classList.remove('active')}document.getElementById("reasoning").value=curScores?curScores.reasoning||"":"";let total=0;const dims=["accuracy","independence","granularity","relevancy"];for(const d of dims){const val=curScores?curScores.scores[d]:undefined;if(val){const target=[...pills].find(x=>x.dataset.dim===d && x.dataset.val===String(val));if(target)target.classList.add('active');total+=parseInt(val)}}document.getElementById("totalScore").textContent=String(total)}
+function bindScoreClicks(){document.querySelectorAll('.pill').forEach(p=>{p.addEventListener('click',()=>{const dim=p.dataset.dim;const val=parseInt(p.dataset.val);document.querySelectorAll(`.pill[data-dim="${dim}"]`).forEach(x=>x.classList.remove('active'));p.classList.add('active');const curScores=scoresPerIndex[cur]||{scores:{}};curScores.scores[dim]=val;scoresPerIndex[cur]=curScores;recalcTotal()})})}
+function recalcTotal(){const s=scoresPerIndex[cur];let total=0;if(s&&s.scores){["accuracy","independence","granularity","relevancy"].forEach(k=>{const v=parseInt(s.scores[k]||0);if(v>=1&&v<=3)total+=v})}document.getElementById("totalScore").textContent=String(total)}
+function saveCurrent(){const it=items[cur];const raw=it.__item||it;const stext=getSourceTextFor(raw,it.__dataset);const sid=getSourceId(raw);const reason=document.getElementById("reasoning").value||"";const curScores=scoresPerIndex[cur]||{scores:{}};const dims=["accuracy","independence","granularity","relevancy"];for(const d of dims){const v=curScores.scores[d];if(!(v>=1&&v<=3))return alert("请为所有维度选择1-3分")}
+  const total=dims.reduce((acc,k)=>acc+parseInt(curScores.scores[k]),0)
+  scoresPerIndex[cur]={reasoning:reason,scores:curScores.scores,total:total}
+}
+function exportJSONL(){const groups={};for(let i=0;i<items.length;i++){const it=items[i];const s=scoresPerIndex[i];if(!s)continue;const raw=it.__item||it;const stext=getSourceTextFor(raw,it.__dataset);const sid=getSourceId(raw);const payload={dataset:it.__dataset,item_type:it.__item_type,source_id:sid,source_text_present:Boolean(stext),item:raw,evaluation:{reasoning:s.reasoning||"",scores:{accuracy:s.scores.accuracy,independence:s.scores.independence,granularity:s.scores.granularity,relevancy:s.scores.relevancy},total_score:s.total}};groups[it.__dataset]=groups[it.__dataset]||[];groups[it.__dataset].push(JSON.stringify(payload))}
+  const labels=Object.keys(groups);if(labels.length===0){return alert("尚无已保存的评分")}
+  labels.forEach(label=>{const blob=new Blob([groups[label].join("\n")+"\n"],{type:"application/json"});const a=document.createElement('a');const fname=`${label}_blind_eval.jsonl`;a.href=URL.createObjectURL(blob);a.download=fname;a.click();URL.revokeObjectURL(a.href)})
+}
+document.getElementById("loadBtn").addEventListener("click",async()=>{
+  items=[];sourceMaps={};
+  async function loadDataset(ds){
+    const rootA=`${ds.path}/intermediate_results/02_information_extraction/`;
+    const rootB=`${ds.path}/intermediate_results/03_knowledge_auditing/`;
+    const txtAttr=await fetchText(rootA+"extracted_attributes.jsonl");
+    const txtEvt=await fetchText(rootA+"extracted_events.jsonl");
+    const txtRel=await fetchText(rootA+"extracted_relations.jsonl");
+    let arr=[];if(txtAttr){parseJSONL(txtAttr).forEach(x=>arr.push({__dataset:ds.label,__item_type:'attributes',__item:x}))}
+    if(txtEvt){parseJSONL(txtEvt).forEach(x=>arr.push({__dataset:ds.label,__item_type:'events',__item:x}))}
+    if(txtRel){parseJSONL(txtRel).forEach(x=>arr.push({__dataset:ds.label,__item_type:'relations',__item:x}))}
+    if(arr.length===0){const n=document.getElementById("notice");n.style.display="block";n.innerHTML=`<div class='section-title'>提示</div><div>未找到抽取文件：${rootA}<br>请使用IDE预览或本地静态服务器（如 <code>python -m http.server 8000</code> ）打开页面。</div>`;return []}
+    const cand=[rootA+"source_texts_full.json",rootB+"source_texts_full.json",rootA+"source_texts_full.json",rootB+"source_texts_full.json"];sourceMaps[ds.label]={};for(const p of cand){const t=await fetchText(p);if(t){try{const obj=JSON.parse(t);Object.keys(obj||{}).forEach(k=>{const v=obj[k];sourceMaps[ds.label][String(k)]=typeof v==='string'?v:JSON.stringify(v)})}catch(e){}}}
+    const byType={attributes:arr.filter(x=>x.__item_type==='attributes'),events:arr.filter(x=>x.__item_type==='events'),relations:arr.filter(x=>x.__item_type==='relations')};
+    function pickN(list,n){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,Math.min(n,a.length))}
+    return pickN(byType.attributes,10).concat(pickN(byType.events,10)).concat(pickN(byType.relations,10));
+  }
+  let combined=[];for(const ds of DATASETS){const part=await loadDataset(ds);combined=combined.concat(part)}
+  if(combined.length===0){return}
+  // 混合打乱，盲评
+  const a=[...combined];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  items=a;cur=0;scoresPerIndex={};document.getElementById("workArea").style.display="block";document.getElementById("notice").style.display="none";renderCurrent()
+})
+document.getElementById("prevBtn").addEventListener("click",()=>{if(cur>0){cur--;renderCurrent()}})
+document.getElementById("nextBtn").addEventListener("click",()=>{if(cur<items.length-1){cur++;renderCurrent()}})
+document.getElementById("saveBtn").addEventListener("click",()=>{saveCurrent()})
+document.getElementById("exportBtn").addEventListener("click",()=>{exportJSONL()})
+bindScoreClicks()
+document.getElementById("translateBtn").addEventListener("click",async()=>{const text=document.getElementById("sourceText").textContent||"";if(!text.trim())return;const glmKey=(document.getElementById("apiKey").value||"").trim();const qwenKey=(document.getElementById("qwenKey").value||"").trim();const glmReq=glmKey?fetch(LLM_BASE+LLM_PATH,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+glmKey},body:JSON.stringify({model:LLM_MODEL,messages:[{role:"system",content:"你是一位专业的科学文本翻译助手，请将用户提供的文本准确翻译为简体中文，保留术语与符号，仅输出译文。"},{role:"user",content:text}],temperature:0})}).then(r=>r.json()):Promise.resolve(null);const it=items[cur];const raw=it.__item||it;const messages=buildQwenMessages(text,raw,it.__item_type);const qwenReq=qwenKey?fetch(QWEN_BASE+QWEN_PATH,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+qwenKey},body:JSON.stringify({model:QWEN_MODEL,messages:messages,temperature:0})}).then(r=>r.json()):Promise.resolve(null);const results=await Promise.allSettled([glmReq,qwenReq]);if(results[0].status==='fulfilled'&&results[0].value){const j=results[0].value;const c=((j||{}).choices||[])[0];const out=c&&c.message&&c.message.content?c.message.content:"";document.getElementById("translatedText").textContent=out||""}if(results[1].status==='fulfilled'&&results[1].value){const jq=results[1].value;let resp="";if(jq&&jq.choices&&jq.choices[0]&&jq.choices[0].message&&jq.choices[0].message.content){resp=jq.choices[0].message.content}else if(jq&&jq.output&&jq.output.choices&&jq.output.choices[0]&&jq.output.choices[0].message){resp=jq.output.choices[0].message.content||jq.output.choices[0].message}const obj=parseEvalJSON(resp);showQwenEval(obj)}else{showQwenEval(null)}})
+</script>
+</body>
+</html>

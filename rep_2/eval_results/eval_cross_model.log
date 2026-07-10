@@ -1,0 +1,24 @@
+2026-05-15 13:39:02 - INFO - Logger initialized
+2026-05-15 13:39:02 - INFO - ============================================================
+2026-05-15 13:39:02 - INFO - Cross-model triple quality evaluation started
+2026-05-15 13:39:02 - INFO - ============================================================
+2026-05-15 13:39:02 - INFO - Loading source texts: astroWeaver_extractor\KG_source.json
+2026-05-15 13:39:02 - INFO - Loaded 642 source texts
+2026-05-15 13:39:02 - INFO - [KGGEN] Loaded 16029 triples covering 642 source_ids
+2026-05-15 13:39:02 - INFO - [OneKE-standard] Loaded 6631 triples covering 525 source_ids
+2026-05-15 13:39:02 - INFO - [OneKE-quick] Loaded 8181 triples covering 609 source_ids
+2026-05-15 13:39:02 - INFO - [OpenIE] Loaded 55274 triples covering 627 source_ids
+2026-05-15 13:39:02 - INFO - [astroWeaver] Loaded 7385 triples covering 602 source_ids
+2026-05-15 13:39:02 - INFO - Sampling 100 triples per model from common source_ids...
+2026-05-15 13:39:02 - INFO - Common source_ids across all 5 sources: 11
+2026-05-15 13:39:02 - INFO - Used 7 common source_ids: ['282', '284', '389', '425', '446', '471', '545']
+2026-05-15 13:39:02 - INFO - [KGGEN] Selected 100 triples
+2026-05-15 13:39:02 - INFO - [OneKE-standard] Selected 100 triples
+2026-05-15 13:39:02 - INFO - [OneKE-quick] Selected 100 triples
+2026-05-15 13:39:02 - INFO - [OpenIE] Selected 100 triples
+2026-05-15 13:39:02 - INFO - [astroWeaver] Selected 100 triples
+2026-05-15 13:39:02 - INFO - Total triples to evaluate: 500
+2026-05-15 13:39:02 - INFO - [EvalLLM] Initialized: model=deepseek-v3.2, provider=ali
+2026-05-15 13:39:02 - INFO - Starting concurrent evaluation (workers=16)...
+2026-05-15 13:42:13 - INFO - Detailed results saved: eval_results\cross_model_eval.json
+2026-05-15 13:42:13 - INFO - Summary saved: eval_results\cross_model_summary.json

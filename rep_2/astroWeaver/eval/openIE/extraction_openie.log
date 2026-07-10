@@ -1,0 +1,11 @@
+2026-05-14 18:37:44 - INFO - 日志初始化完成。详细日志写入: C:\Users\14029\Desktop\rep_2\astroWeaver\eval\openIE\extraction_openie.log
+2026-05-14 18:37:44 - INFO - ==================================================
+2026-05-14 18:37:44 - INFO - OpenIE 抽取任务启动
+2026-05-14 18:37:44 - INFO - ==================================================
+2026-05-14 18:37:44 - INFO - 输入文件: C:\Users\14029\Desktop\rep_2\astroWeaver_extractor\KG_source.json
+2026-05-14 18:37:44 - INFO - 输出文件: C:\Users\14029\Desktop\rep_2\astroWeaver\eval\openIE\openie_triples.json
+2026-05-14 18:37:44 - INFO - CoreNLP 路径: C:\stanford-corenlp-4.5.10\stanford-corenlp-4.5.10
+2026-05-14 18:37:44 - INFO - 内存: 4g, 超时: 30000ms
+2026-05-14 18:37:44 - INFO - [Checkpoint] 无历史进度，全新启动
+2026-05-14 18:37:44 - INFO - 加载语料库: C:\Users\14029\Desktop\rep_2\astroWeaver_extractor\KG_source.json
+2026-05-14 18:37:44 - INFO - 总数据量: 642 条
